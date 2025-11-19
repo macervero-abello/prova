@@ -1,0 +1,50 @@
+<button (click)="onStyleBindingClicked()">Style binding</button>
+<br/>
+<button (click)="onClassBindingClicked()">Class binding</button>
+
+@if(styleVisualization()) {
+  <div>
+    <h3>Estils clàssics</h3>
+    <img [src]="imgSrc()" style="width: 512px; padding: 5px; border: #24b1bf 5px solid" />
+    <br/>
+    <h3>Style binding amb String</h3>
+    <img [src]="imgSrc()" [style]="'width: 512px; padding: 5px; border: #24b1bf 5px solid'" />
+    <br/>
+    <h3>Style binding amb WritableSignal d'String</h3>
+    <img [src]="imgSrc()" [style]="myStyles()" />
+    <br/>
+    <button (click)="onCircleClicked()">Cercle</button>
+    <button (click)="onRectClicked()">Rectangular</button>
+    <br/>
+    <h3>Style binding amb WritableSignal de Record</h3>
+    <img [src]="imgSrc()" [style]="myObjStyles()" />
+    <br/>
+    <h3>Style binding per modificar una propietat puntual dels estils</h3>
+    <img [src]="imgSrc()" class="myImage" [style.width.px]="imgSize()" />
+    <br/>
+    <button (click)="onSizeClicked()">Canviar la mida</button>
+  </div>
+} @else {
+    <div>
+    <h3>Classes clàssiques</h3>
+    <img [src]="imgSrc()" class="myBasicImage myHighlightedImage" />
+    <br/>
+    <h3>Class binding amb String</h3>
+    <img [src]="imgSrc()" [class]="'myBasicImage myHighlightedImage'" />
+    <br/>
+    <h3>Class binding amb WritableSignal d'String</h3>
+    <img [src]="imgSrc()" [class]="myClasses()" />
+    <br/>
+    <button (click)="onCircleClicked()">Cercle</button>
+    <button (click)="onRectClicked()">Rectangular</button>
+    <br/>
+    <h3>Class binding amb WritableSignal d'array d'String</h3>
+    <img [src]="imgSrc()" [class]="myClassesAsArray()" />
+    <br/>
+    <h3>Class binding amb WritableSignal de Record</h3>
+    <img [src]="imgSrc()" [class]="myClassesConditional()" />
+    <br/>
+    <button (click)="onFramedClicked()">Posar requadre</button>
+    <button (click)="onUnframedClicked()">Treure requadre</button>
+  </div>
+}

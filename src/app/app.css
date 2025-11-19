@@ -1,0 +1,18 @@
+.myImage {
+    width: 512px;
+    padding: 5px;
+    border: #24b1bf 5px solid;
+}
+
+.myBasicImage {
+    width: 512px;
+}
+
+.myHighlightedImage {
+    padding: 5px; 
+    border: #24b1bf 5px solid;
+}
+
+.myImageGeometry {
+    border-radius: 50%;
+}
